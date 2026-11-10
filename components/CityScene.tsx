@@ -70,10 +70,12 @@ export default function CityScene() {
 
     const uTime = { value: 0 };
     const uFlash = { value: 0 };
+    const uTint = { value: new THREE.Vector3() };
+    const tintTarget = new THREE.Vector3();
     const mkBMat = (dim: number) =>
       new THREE.ShaderMaterial({
         side: THREE.DoubleSide,
-        uniforms: { uTime, uFlash, uDim: { value: dim }, uFogCol: { value: FOG }, uDens: { value: DENS } },
+        uniforms: { uTime, uFlash, uTint, uDim: { value: dim }, uFogCol: { value: FOG }, uDens: { value: DENS } },
         vertexShader: `
           attribute vec3 aTint; attribute float aSeed;
           varying vec3 vWorld, vN, vTint; varying float vSeed, vDist;
@@ -84,7 +86,7 @@ export default function CityScene() {
             gl_Position = projectionMatrix * mv;
           }`,
         fragmentShader: `
-          uniform float uTime, uFlash, uDim, uDens; uniform vec3 uFogCol;
+          uniform float uTime, uFlash, uDim, uDens; uniform vec3 uFogCol, uTint;
           varying vec3 vWorld, vN, vTint; varying float vSeed, vDist;
           float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
           void main(){
@@ -103,6 +105,7 @@ export default function CityScene() {
               col = wall + m*lit*wc*fl*.8;
             }
             col += uFlash * .22 * vec3(.6,.7,1.);
+            col += uTint * (.07 + .22 * smoothstep(0., 40., vWorld.y));
             col *= uDim;
             float fg = 1. - exp(-pow(uDens*vDist, 2.));
             gl_FragColor = vec4(mix(col, uFogCol, fg), 1.);
@@ -256,6 +259,12 @@ export default function CityScene() {
     resize();
     addEventListener("resize", resize);
     const mouse = { x: 0, y: 0, cx: 0, cy: 0 };
+    const onTint = (e: Event) => {
+      const hex = (e as CustomEvent<string | null>).detail;
+      if (!hex) { tintTarget.set(0, 0, 0); return; }
+      const c = new THREE.Color(hex); tintTarget.set(c.r, c.g, c.b);
+    };
+    addEventListener("city:tint", onTint);
     const onMove = (e: PointerEvent) => { mouse.x = e.clientX / innerWidth - 0.5; mouse.y = e.clientY / innerHeight - 0.5; };
     addEventListener("pointermove", onMove);
 
@@ -278,6 +287,7 @@ export default function CityScene() {
       camera.lookAt(lk.x + mouse.cx * 6, lk.y - mouse.cy * 3, lk.z);
       camera.rotation.z = Math.sin(t * 0.3) * 0.01 * street;
 
+      uTint.value.lerp(tintTarget, 1 - Math.pow(0.002, dt));
       uTime.value = t; uCam.value.copy(camera.position);
 
       if (!reduce) {
@@ -314,6 +324,7 @@ export default function CityScene() {
       cancelAnimationFrame(raf);
       removeEventListener("resize", resize);
       removeEventListener("pointermove", onMove);
+      removeEventListener("city:tint", onTint);
       scene.traverse((o) => {
         const m = o as THREE.Mesh;
         m.geometry?.dispose?.();

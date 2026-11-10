@@ -1,61 +1,69 @@
-import Reveal from "./ui/Reveal";
+"use client";
 
-const SERVICES = [
-  {
-    index: "01",
-    title: "Custom web systems",
-    description:
-      "Internal tools, dashboards and lead-management CRMs built from scratch around your business rules.",
-  },
-  {
-    index: "02",
-    title: "Business websites",
-    description:
-      "Fast Next.js and React sites built for SEO and conversion, not just good looks.",
-  },
-  {
-    index: "03",
-    title: "Design to code",
-    description:
-      "Figma designs turned into production React, matched to the original down to the spacing.",
-  },
-  {
-    index: "04",
-    title: "Lead-capture funnels",
-    description:
-      "Quizzes and landing pages that qualify prospects and hand them to your sales team.",
-  },
+import { useState } from "react";
+import { tintCity } from "@/lib/site";
+
+const SIGNS = [
+  { name: "Sales funnel strategy", color: "#00ff88", text: "We map your funnel, find where leads and revenue leak, and plan what to fix first." },
+  { name: "Business optimization", color: "#22d3ee", text: "We look at the whole operation, not only the code, to find ways to sell more and get better results." },
+  { name: "Custom software & SaaS", color: "#ff2bd6", text: "Web systems, internal tools, CRMs and SaaS platforms built around how your business works." },
+  { name: "AI agents & chatbots", color: "#ff9a3c", text: "Agents and WhatsApp bots that greet, qualify and hand off leads, and support your team." },
+  { name: "Websites & landing pages", color: "#22d3ee", text: "From a simple landing page to a full business site, built for speed and conversion." },
 ];
 
 export default function Services() {
+  const [open, setOpen] = useState<number | null>(0);
+
+  const show = (i: number) => {
+    setOpen(i);
+    tintCity(SIGNS[i].color);
+  };
+
   return (
-    <section id="services" className="max-w-6xl mx-auto px-6 py-16 md:py-24">
-      <Reveal>
-        <div className="flex flex-col gap-3.5 mb-10 md:mb-12 max-w-[720px] [text-shadow:0_0_12px_#000]">
-          <span className="font-label text-xs uppercase tracking-[0.25em] text-accentTertiary">
-            // 01 — Services
-          </span>
-          <h2 className="m-0 font-heading font-bold uppercase tracking-[0.08em] text-[clamp(26px,3.2vw,38px)] leading-tight text-accent">
-            What we build
-          </h2>
-          <p className="m-0 text-sm leading-[1.75] text-foreground/80">
-            Digital products shaped around your process, not the other way around.
-          </p>
-        </div>
-      </Reveal>
-      <div className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))]">
-        {SERVICES.map((service, i) => (
-          <Reveal key={service.index} delay={i * 90}>
-            <div className="chamfer bg-card/90 border border-border p-7 flex flex-col gap-3.5 h-full transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-neon">
-              <span className="font-label text-xs tracking-[0.2em] text-accent">[{service.index}]</span>
-              <h3 className="m-0 font-heading font-semibold uppercase text-[15px] tracking-wide leading-snug">
-                {service.title}
-              </h3>
-              <p className="m-0 text-[13px] leading-[1.7] text-foreground/65">{service.description}</p>
-            </div>
-          </Reveal>
-        ))}
-      </div>
+    <section id="services" className="max-w-6xl mx-auto px-6 py-24 md:py-36">
+      <h2 className="m-0 mb-10 font-heading font-black uppercase tracking-[0.04em] text-[clamp(30px,5vw,60px)] leading-[1.02] text-accent [text-shadow:0_2px_16px_#000]">
+        What we build
+      </h2>
+      <ul
+        className="m-0 p-0 list-none flex flex-col"
+        onPointerLeave={() => tintCity(null)}
+        onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) tintCity(null); }}
+      >
+        {SIGNS.map((s, i) => {
+          const active = open === i;
+          return (
+            <li key={s.name} className="border-t border-white/10 last:border-b" style={{ ["--c" as string]: s.color }}>
+              <button
+                type="button"
+                aria-expanded={active}
+                onPointerEnter={(e) => { if (e.pointerType === "mouse") show(i); }}
+                onFocus={() => show(i)}
+                onClick={() => (active ? setOpen(null) : show(i))}
+                className="group w-full text-left py-5 md:py-7 flex flex-col gap-3 cursor-pointer"
+              >
+                <span
+                  className={`font-heading font-black uppercase leading-[1.05] tracking-[0.03em] text-[clamp(26px,5.4vw,68px)] transition-[color,text-shadow,opacity] duration-300 ${
+                    active
+                      ? "text-[var(--c)] [text-shadow:0_0_24px_var(--c)] [animation:neonFlicker_3.2s_linear_1]"
+                      : "text-foreground/60 [text-shadow:0_2px_14px_#000] group-hover:text-foreground/85"
+                  }`}
+                >
+                  {s.name}
+                </span>
+                <span
+                  className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${
+                    active ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <span className="overflow-hidden">
+                    <span className="block w-fit max-w-[56ch] bg-background/80 px-4 py-3 text-base leading-[1.7] text-foreground/90">{s.text}</span>
+                  </span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

@@ -1,10 +1,10 @@
-import { CONTACT_URL } from "./CtaSection";
+import { CONTACT_URL } from "@/lib/site";
 
 const NAV_LINKS = [
+  { href: "#demo", label: "Demo" },
   { href: "#services", label: "Services" },
-  { href: "#process", label: "How it works" },
-  { href: "#cases", label: "Work" },
-  { href: "#stack", label: "Stack" },
+  { href: "#work", label: "Work" },
+  { href: "#contact", label: "Contact" },
 ];
 
 export default function SiteFooter() {
@@ -19,7 +19,7 @@ export default function SiteFooter() {
             <span className="font-heading font-bold tracking-widest text-sm uppercase">TVTech</span>
           </a>
           <p className="m-0 text-[13px] leading-[1.7] text-foreground/65 max-w-[36ch]">
-            Software studio building custom web systems, CRMs and business websites.
+            Strategy and custom software to help your business sell more.
           </p>
         </div>
         <div className="flex flex-col gap-3">

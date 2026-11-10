@@ -14,9 +14,9 @@ const svg = `
     <path d="M72 100 92 80H136V124L116 144H72Z" fill="none" stroke="#00ff88" stroke-width="4"/>
     <text x="104" y="124" text-anchor="middle" font-size="26" font-weight="700" fill="#00ff88">TV</text>
     <text x="164" y="124" font-size="32" letter-spacing="6" fill="#e0e0e0">TVTECH</text>
-    <text x="72" y="330" font-size="72" font-weight="700" fill="#00ff88">WE TURN YOUR IDEA</text>
-    <text x="72" y="410" font-size="72" font-weight="700" fill="#00ff88">INTO A WORKING SYSTEM_</text>
-    <text x="72" y="480" font-size="30" fill="#a9a9bd">Custom web systems · CRMs · business websites</text>
+    <text x="72" y="330" font-size="72" font-weight="700" fill="#00ff88">WE IMPROVE HOW YOUR</text>
+    <text x="72" y="410" font-size="72" font-weight="700" fill="#00ff88">BUSINESS SELLS_</text>
+    <text x="72" y="480" font-size="30" fill="#a9a9bd">Funnel strategy · AI agents · SaaS · landing pages</text>
     <text x="72" y="568" font-size="24" fill="#22d3ee">&gt; software studio // Belo Horizonte, Brazil</text>
   </g>
 </svg>`;

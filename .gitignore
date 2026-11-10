@@ -6,3 +6,6 @@ build
 *.tsbuildinfo
 next-env.d.ts
 .next-dev
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/build/

@@ -3,10 +3,9 @@
 import { useState } from "react";
 
 const NAV_LINKS = [
+  { href: "#demo", label: "Demo" },
   { href: "#services", label: "Services" },
-  { href: "#process", label: "Process" },
-  { href: "#cases", label: "Work" },
-  { href: "#stack", label: "Stack" },
+  { href: "#work", label: "Work" },
 ];
 
 export default function SiteHeader({ ctaLabel }: { ctaLabel: string }) {

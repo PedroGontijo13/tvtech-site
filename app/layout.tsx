@@ -33,14 +33,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "TVTech",
-    title: "TVTech — Custom web systems, CRMs and websites",
-    description: "Brazilian software studio building custom web systems, lead-management CRMs and fast Next.js websites.",
+    title: "TVTech — Sales strategy and custom software",
+    description: "Brazilian studio that improves your sales funnel and business, then builds the software: AI agents, SaaS, CRMs and landing pages.",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "TVTech" }],
   },
   twitter: { card: "summary_large_image", images: ["/og.png"] },
-  title: "TVTech — Custom web systems, CRMs and websites",
+  title: "TVTech — Sales strategy and custom software",
   description:
-    "TVTech is a Brazilian software studio building custom web systems, lead-management CRMs and fast Next.js business websites.",
+    "TVTech is a Brazilian studio that improves your sales funnel and business, then builds the software: AI agents, SaaS, CRMs and landing pages.",
 };
 
 export default function RootLayout({

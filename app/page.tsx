@@ -1,30 +1,26 @@
 import dynamic from "next/dynamic";
 import SiteHeader from "@/components/SiteHeader";
 import Hero from "@/components/Hero";
+import PipelineDemo from "@/components/PipelineDemo";
 import Services from "@/components/Services";
-import Process from "@/components/Process";
-import Cases from "@/components/Cases";
-import TechStack from "@/components/TechStack";
-import CtaSection from "@/components/CtaSection";
+import Work from "@/components/Work";
+import Contact from "@/components/Contact";
 import SiteFooter from "@/components/SiteFooter";
 
 // WebGL scene only runs in the browser
 const CityScene = dynamic(() => import("@/components/CityScene"), { ssr: false });
 
-const CTA_LABEL = "Get in touch";
-
 export default function Home() {
   return (
     <div className="relative min-h-screen">
       <CityScene />
-      <SiteHeader ctaLabel={CTA_LABEL} />
+      <SiteHeader ctaLabel="Get in touch" />
       <main>
-        <Hero ctaLabel={CTA_LABEL} />
+        <Hero />
+        <PipelineDemo />
         <Services />
-        <Process />
-        <Cases />
-        <TechStack />
-        <CtaSection ctaLabel={CTA_LABEL} />
+        <Work />
+        <Contact />
       </main>
       <SiteFooter />
     </div>

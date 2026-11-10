@@ -63,7 +63,7 @@ function Billboard({ p }: { p: Project }) {
       <span aria-hidden className="absolute -bottom-7 right-[16%] w-1.5 h-7 bg-white/25" />
       <span aria-hidden className="absolute -top-[3px] left-8 right-8 h-[3px] bg-[var(--c)] shadow-[0_0_14px_var(--c)]" />
 
-      <span className="relative chamfer block bg-background/85 border border-[var(--c)]/45 group-hover:border-[var(--c)] transition-colors duration-300">
+      <span className="relative chamfer block bg-background/85 border border-[color-mix(in_srgb,var(--c)_45%,transparent)] group-hover:border-[var(--c)] transition-colors duration-300">
         <span className="grid md:grid-cols-[1.5fr_1fr]">
           <span className="flex flex-col gap-5 p-7 md:p-12">
             <span className="block font-heading font-black uppercase leading-[0.98] tracking-[0.02em] text-[clamp(36px,6.5vw,84px)] text-transparent [-webkit-text-stroke:2px_var(--c)] transition-[color] duration-300 group-hover:text-[var(--c)]">
@@ -81,7 +81,7 @@ function Billboard({ p }: { p: Project }) {
           {/* emissive sign plate: the stack, lit from inside */}
           <span
             aria-hidden
-            className="relative hidden md:flex flex-col items-center justify-center gap-2 border-l border-[var(--c)]/35 overflow-hidden"
+            className="relative hidden md:flex flex-col items-center justify-center gap-2 border-l border-[color-mix(in_srgb,var(--c)_35%,transparent)] overflow-hidden"
             style={{
               background:
                 "repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 16%, transparent) 0 2px, transparent 2px 16px), radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--c) 28%, transparent), transparent 70%)",

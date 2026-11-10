@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-10T00:00:00Z",
+  "title": "Design System: TVTech",
+  "extensions": {
+    "colorMeta": {
+      "void-navy": { "role": "neutral", "displayName": "Void Navy", "canonical": "#0a0a0f", "tonalRamp": ["#030305", "#0a0a0f", "#12121a", "#1c1c2e", "#2a2a3a", "#4a4a5e", "#8a8a9e", "#d0d0de"] },
+      "panel-navy": { "role": "neutral", "displayName": "Panel Navy", "canonical": "#12121a", "tonalRamp": ["#050508", "#0a0a0f", "#12121a", "#1c1c2e", "#2a2a3a", "#4a4a5e", "#8a8a9e", "#d0d0de"] },
+      "neon-green": { "role": "primary", "displayName": "Neon Green", "canonical": "#00ff88", "tonalRamp": ["#002a16", "#005530", "#008050", "#00aa6a", "#00d47c", "#00ff88", "#7dffbd", "#d4ffe9"] },
+      "neon-magenta": { "role": "secondary", "displayName": "Neon Magenta", "canonical": "#ff2bd6", "tonalRamp": ["#33002b", "#66005a", "#99008a", "#cc12b0", "#ff2bd6", "#ff6ae0", "#ffa6ec", "#ffe0f8"] },
+      "neon-cyan": { "role": "secondary", "displayName": "Neon Cyan", "canonical": "#22d3ee", "tonalRamp": ["#04303a", "#085a6a", "#0c8499", "#14a8c0", "#22d3ee", "#6ae3f4", "#a8f0f9", "#e0fafd"] },
+      "sign-amber": { "role": "tertiary", "displayName": "Sign Amber", "canonical": "#ff9a3c", "tonalRamp": ["#3d1f00", "#753a00", "#b25800", "#e87a14", "#ff9a3c", "#ffb670", "#ffd2a6", "#fff0e0"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero h1 only, with the glitch text-shadow." },
+      "headline": { "displayName": "Headline", "purpose": "Every h2, green, uppercase, with a black halo over the city." },
+      "sign": { "displayName": "Neon Sign", "purpose": "Service names and outlined billboard titles." },
+      "title": { "displayName": "Title", "purpose": "Mock client-site headline in the demo." },
+      "body": { "displayName": "Body", "purpose": "Paragraphs in JetBrains Mono, 52 to 58ch." },
+      "label": { "displayName": "Label", "purpose": "Nav, chips, meta lines and terminal in Share Tech Mono." }
+    },
+    "shadows": [
+      { "name": "neon", "value": "0 0 5px #00ff88, 0 0 10px rgba(0,255,136,0.25)", "purpose": "Header logo mark." },
+      { "name": "neon-lg", "value": "0 0 10px #00ff88, 0 0 20px rgba(0,255,136,0.38), 0 0 40px rgba(0,255,136,0.19)", "purpose": "Primary button and header CTA hover." },
+      { "name": "neon-tertiary", "value": "0 0 5px #00d4ff, 0 0 20px rgba(0,212,255,0.38)", "purpose": "Outline button hover." },
+      { "name": "legibility-halo", "value": "0 2px 16px #000", "purpose": "text-shadow on h2 over the city." },
+      { "name": "glitch-fringe", "value": "-2px 0 #ff00ff, 2px 0 #00d4ff", "purpose": "Hero h1 text-shadow, shifting on a 6s loop." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(.16,1,.3,1)", "purpose": "Service expand, demo card flip (900ms), lead drop." },
+      { "name": "state-fast", "value": "150ms", "purpose": "Button hover transitions." },
+      { "name": "state-mid", "value": "300ms", "purpose": "Sign colour, billboard border and tilt, mobile drawer." },
+      { "name": "neon-flicker", "value": "3.2s linear 1", "purpose": "One-shot flicker when a service sign activates." },
+      { "name": "ticker", "value": "28s linear infinite", "purpose": "Stack ticker; pauses on hover." },
+      { "name": "reduced-motion", "value": "durations collapse to .001ms", "purpose": "Applied globally under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Green neon fill, chamfered, for the single main action per view.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">See a funnel work</a>",
+      "css": ".ds-btn-primary { display: inline-block; background: #00ff88; color: #0a0a0f; padding: 16px 32px; font: 700 14px/1.5 'JetBrains Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; text-align: center; clip-path: polygon(0 6px, 6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px)); box-shadow: 0 0 10px #00ff88, 0 0 20px rgba(0,255,136,.38), 0 0 40px rgba(0,255,136,.19); transition: all .15s; } .ds-btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action; hairline border that lights cyan.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">See our work</a>",
+      "css": ".ds-btn-outline { display: inline-block; border: 1px solid #2a2a3a; color: #e0e0e0; padding: 16px 32px; font: 700 14px/1.5 'JetBrains Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; clip-path: polygon(0 6px, 6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px)); transition: all .15s; } .ds-btn-outline:hover { border-color: #22d3ee; color: #22d3ee; box-shadow: 0 0 5px #00d4ff, 0 0 20px rgba(0,212,255,.38); } .ds-btn-outline:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; }"
+    },
+    {
+      "name": "Command Chip",
+      "kind": "chip",
+      "refersTo": "chip-command",
+      "description": "Tap-to-run terminal command and bot answer chip.",
+      "html": "<button class=\"ds-chip\">services</button>",
+      "css": ".ds-chip { background: transparent; border: 1px solid #22d3ee; color: #22d3ee; padding: 6px 12px; font: 400 12px 'Share Tech Mono', monospace; cursor: pointer; clip-path: polygon(0 6px, 6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px)); transition: background .15s, color .15s; } .ds-chip:hover { background: #22d3ee; color: #0a0a0f; } .ds-chip:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; }"
+    },
+    {
+      "name": "Header",
+      "kind": "nav",
+      "refersTo": "header",
+      "description": "Opaque navy bar with chamfered logo mark, mono nav and outlined CTA.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-logo\" href=\"#\"><span class=\"ds-mark\">TV</span><span class=\"ds-word\">TVTech</span></a><nav><a href=\"#\">Demo</a><a href=\"#\">Services</a><a href=\"#\">Work</a></nav></header>",
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 24px; background: #0a0a0f; border-bottom: 1px solid #2a2a3a; } .ds-logo { display: flex; align-items: center; gap: 10px; color: #e0e0e0; text-decoration: none; } .ds-mark { width: 30px; height: 30px; display: grid; place-items: center; border: 2px solid #00ff88; color: #00ff88; font: 900 13px Orbitron, sans-serif; box-shadow: 0 0 5px #00ff88, 0 0 10px rgba(0,255,136,.25); } .ds-word { font: 700 14px Orbitron, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; } .ds-header nav { display: flex; gap: 24px; font: 400 12px 'Share Tech Mono', monospace; letter-spacing: 0.18em; text-transform: uppercase; } .ds-header nav a { color: #9aa3b2; text-decoration: none; transition: color .15s; } .ds-header nav a:hover { color: #00ff88; } .ds-header a:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; }"
+    },
+    {
+      "name": "Neon Sign Row",
+      "kind": "custom",
+      "refersTo": "sign",
+      "description": "Service name as a neon sign; lights and expands on hover or focus, and tints the city.",
+      "html": "<div class=\"ds-sign\" style=\"--c:#ff2bd6\"><button class=\"ds-sign-name\">Custom software &amp; SaaS</button><p class=\"ds-sign-text\">Web systems, internal tools, CRMs and SaaS platforms built around how your business works.</p></div>",
+      "css": ".ds-sign { border-top: 1px solid rgba(255,255,255,.1); padding: 20px 0; background: linear-gradient(90deg, rgba(10,10,15,.84), rgba(10,10,15,.6) 72%, rgba(10,10,15,.2)); } .ds-sign-name { background: none; border: 0; cursor: pointer; text-align: left; font: 900 clamp(26px,5.4vw,68px)/1.05 Orbitron, sans-serif; letter-spacing: .03em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 74%, #0a0a0f); text-shadow: 0 2px 14px #000; transition: color .3s, text-shadow .3s; } .ds-sign:hover .ds-sign-name, .ds-sign-name:focus-visible { color: var(--c); text-shadow: 0 0 24px var(--c); outline: none; } .ds-sign-text { margin: 12px 0 0; width: fit-content; max-width: 56ch; background: rgba(10,10,15,.8); padding: 12px 16px; font: 400 16px/1.7 'JetBrains Mono', monospace; color: rgba(224,224,224,.9); }"
+    },
+    {
+      "name": "Billboard",
+      "kind": "card",
+      "refersTo": "card-panel",
+      "description": "Case study frame with outlined title that fills on hover and a lit top bar.",
+      "html": "<div class=\"ds-billboard\" style=\"--c:#00ff88\"><span class=\"ds-bar\"></span><div class=\"ds-face\"><div class=\"ds-title\">EcoGold</div><div class=\"ds-kind\">Website · Jewelry appraisal and gold buying</div></div></div>",
+      "css": ".ds-billboard { position: relative; } .ds-bar { position: absolute; top: -3px; left: 32px; right: 32px; height: 3px; background: var(--c); box-shadow: 0 0 14px var(--c); } .ds-face { background: rgba(10,10,15,.8); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); padding: 48px; clip-path: polygon(0 10px, 10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px)); transition: border-color .3s; } .ds-billboard:hover .ds-face { border-color: var(--c); } .ds-title { font: 900 clamp(36px,6.5vw,84px)/.98 Orbitron, sans-serif; letter-spacing: .02em; text-transform: uppercase; color: transparent; -webkit-text-stroke: 2px var(--c); transition: color .3s; } .ds-billboard:hover .ds-title { color: var(--c); } .ds-kind { margin-top: 20px; font: 400 14px 'Share Tech Mono', monospace; color: var(--c); }"
+    },
+    {
+      "name": "Terminal",
+      "kind": "input",
+      "refersTo": "terminal",
+      "description": "Contact terminal: green output, cyan prompt, borderless input.",
+      "html": "<div class=\"ds-term\"><div class=\"ds-log\"><div class=\"ds-in\"><span>$</span> whoami</div><div class=\"ds-out\">TVTech: strategy + software, Belo Horizonte, Brazil</div></div><form class=\"ds-form\"><label>$</label><input placeholder=\"help\"></form></div>",
+      "css": ".ds-term { background: rgba(5,5,8,.95); border: 1px solid #2a2a3a; clip-path: polygon(0 10px, 10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px)); font-family: 'Share Tech Mono', monospace; } .ds-log { padding: 20px; font-size: 15px; line-height: 1.6; } .ds-in { color: #e0e0e0; } .ds-in span, .ds-form label { color: #22d3ee; margin-right: 8px; } .ds-out { color: #00ff88; } .ds-form { display: flex; align-items: center; gap: 8px; border-top: 1px solid #2a2a3a; padding: 12px 20px; } .ds-form input { flex: 1; background: transparent; border: 0; outline: none; color: #e0e0e0; caret-color: #00ff88; font: 15px 'Share Tech Mono', monospace; } .ds-form input::placeholder { color: rgba(224,224,224,.4); } .ds-term:focus-within { outline: 2px solid #22d3ee; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Descent",
+    "overview": "The page is one fall into a rainy low-fi city in 2070. A WebGL city stays fixed behind everything while the camera drops from the sky to the street as the visitor scrolls. Every section is something standing in that city: a mock client site, a row of neon signs, billboards, a terminal. Light comes from the city (sign colours tint the buildings), not from glow boxes on the interface. Surfaces are dark, flat and chamfered; colour is rationed to three neons.",
+    "keyCharacteristics": [
+      "Fixed full-bleed city canvas; all content sits over it on dark scrims.",
+      "Chamfered 10px/6px corners, never rounded.",
+      "Orbitron 900 caps for every heading, mono for everything read.",
+      "Three neon light sources (green leads, magenta, cyan), amber only as one sign colour.",
+      "Scanline overlay over the whole viewport; glitch text-shadow on the hero headline only.",
+      "Headings stand alone: no kicker, eyebrow or number above any heading."
+    ],
+    "rules": [
+      { "name": "The City Is The Light Rule", "body": "Neon colour is delivered to the city through city:tint, not smeared onto panels. A section that owns a colour must tint the city while hovered, focused or active, and clear it on leave or blur.", "section": "colors" },
+      { "name": "The Green Leads Rule", "body": "Green is the only colour on h2 headings and the only primary-button fill. Magenta and cyan never replace it for those roles.", "section": "colors" },
+      { "name": "The Capitals Rule", "body": "Orbitron is only ever uppercase and weight 700 or 900. Sentence case belongs to the monos.", "section": "typography" },
+      { "name": "The Standalone Heading Rule", "body": "No kicker, eyebrow, numbered label or small caps line sits above a heading. The heading opens the section by itself.", "section": "typography" },
+      { "name": "The No Offset Shadow Rule", "body": "Shadows have zero offset and are glow only. There is no hard drop shadow anywhere.", "section": "elevation" },
+      { "name": "The Hairline Over Fill Rule", "body": "Panels are separated from the city by a 1px Rule Slate border plus a dark fill, never by elevation.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do tint the city (tintCity(hex)) from any new hoverable, focusable or stateful element that owns a colour, and clear it with tintCity(null) on leave and blur.",
+      "Do put every block of text that sits over the city on a navy scrim (bg-background at /70 to /90, or a gradient from .86 to .2 alpha).",
+      "Do use the drawn SVG icons in components/ui/Icons.tsx (ArrowUpRight, MenuIcon, CloseIcon), currentColor-stroked, sized by class.",
+      "Do keep the header opaque Void Navy.",
+      "Do use only Tailwind opacity steps the installed version generates (3.4.19: every 5% step from 0 to 100). /92 and /96 emit no CSS, and a CSS-variable colour cannot take an opacity modifier: use color-mix(in srgb, var(--c) 45%, transparent).",
+      "Do cut panels and buttons with chamfer (10px) or chamfer-sm (6px).",
+      "Do label any synthetic data in the UI as illustrative."
+    ],
+    "donts": [
+      "Don't put a kicker, eyebrow, number or tag line above a heading.",
+      "Don't use glyph or emoji characters as icons.",
+      "Don't use rounded corners or hard offset shadows; glow only, zero offset.",
+      "Don't put an unscrimmed paragraph over the canvas.",
+      "Don't make the header translucent or blurred.",
+      "Don't build same-size card grids, stat rows or numbered sections; vary widths and scale as the billboards do.",
+      "Don't use amber as a UI colour; it belongs to one sign."
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
 /**
@@ -12,18 +12,22 @@ export default function CityScene() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const altRef = useRef<HTMLSpanElement>(null);
   const distRef = useRef<HTMLSpanElement>(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    const nav = navigator as Navigator & { deviceMemory?: number };
+    const lowEnd = (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4;
+    // phones and weak machines get a lighter scene
+    const isMobile = window.matchMedia("(max-width: 768px)").matches || lowEnd;
 
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" });
     } catch {
-      canvas.style.display = "none";
+      setFailed(true); // no WebGL: show the static fallback instead
       return;
     }
     const PR = isMobile ? 0.4 : 0.55;
@@ -294,7 +298,19 @@ export default function CityScene() {
     };
     raf = requestAnimationFrame(loop);
 
+    // stop rendering while the tab is hidden, resume without a time jump
+    const onVisibility = () => {
+      cancelAnimationFrame(raf);
+      if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    // GPU reset / context lost: fall back instead of freezing on a black canvas
+    const onLost = (e: Event) => { e.preventDefault(); cancelAnimationFrame(raf); setFailed(true); };
+    canvas.addEventListener("webglcontextlost", onLost);
+
     return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      canvas.removeEventListener("webglcontextlost", onLost);
       cancelAnimationFrame(raf);
       removeEventListener("resize", resize);
       removeEventListener("pointermove", onMove);
@@ -313,11 +329,18 @@ export default function CityScene() {
       <canvas
         ref={canvasRef}
         aria-hidden="true"
-        className="fixed inset-0 w-full h-full -z-10 [image-rendering:pixelated] [filter:contrast(1.08)_saturate(1.2)]"
+        className={`fixed inset-0 w-full h-full -z-10 [image-rendering:pixelated] [filter:contrast(1.08)_saturate(1.2)] ${failed ? "hidden" : ""}`}
       />
+      {failed && (
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 -z-10 bg-grid-pattern bg-grid [background-color:#0a0a0f]"
+          style={{ backgroundImage: "radial-gradient(ellipse at 50% 0%, rgba(0,255,136,.12), transparent 60%), radial-gradient(ellipse at 80% 100%, rgba(255,43,214,.1), transparent 55%)" }}
+        />
+      )}
       <div
         aria-hidden="true"
-        className="fixed left-4 bottom-4 z-30 hidden sm:flex gap-6 font-label text-xs tracking-wide text-accent pointer-events-none"
+        className={`fixed right-4 bottom-4 z-30 hidden sm:flex gap-6 font-label text-xs tracking-wide text-accent pointer-events-none ${failed ? "sm:hidden" : ""}`}
       >
         <span ref={altRef}>ALT 000m</span>
         <span>RAIN 100%</span>

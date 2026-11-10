@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CloseIcon, MenuIcon } from "./ui/Icons";
 
 const NAV_LINKS = [
   { href: "#demo", label: "Demo" },
@@ -40,7 +41,7 @@ export default function SiteHeader({ ctaLabel }: { ctaLabel: string }) {
           aria-label={open ? "Close menu" : "Open menu"}
           className="md:hidden chamfer-sm w-10 h-10 grid place-items-center border-2 border-accent text-accent font-heading text-lg"
         >
-          {open ? "✕" : "☰"}
+          {open ? <CloseIcon /> : <MenuIcon />}
         </button>
       </div>
       <nav

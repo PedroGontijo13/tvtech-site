@@ -1,4 +1,5 @@
 import { CONTACT_URL } from "@/lib/site";
+import { ArrowUpRight } from "./ui/Icons";
 
 const NAV_LINKS = [
   { href: "#demo", label: "Demo" },
@@ -33,7 +34,7 @@ export default function SiteFooter() {
         <div className="flex flex-col gap-3">
           <span className="font-label text-xs uppercase tracking-[0.12em] text-accentTertiary">Contact</span>
           <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer" className="text-[13px] text-foreground/70 hover:text-accent">
-            LinkedIn ↗
+            <span className="inline-flex items-center gap-1.5">LinkedIn <ArrowUpRight className="w-3.5 h-3.5" /></span>
           </a>
           <span className="text-[13px] text-foreground/70 leading-relaxed">Belo Horizonte, Brazil</span>
         </div>

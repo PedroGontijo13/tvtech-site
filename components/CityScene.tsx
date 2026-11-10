@@ -105,7 +105,7 @@ export default function CityScene() {
               col = wall + m*lit*wc*fl*.8;
             }
             col += uFlash * .22 * vec3(.6,.7,1.);
-            col += uTint * (.07 + .22 * smoothstep(0., 40., vWorld.y));
+            col += uTint * (.04 + .13 * smoothstep(0., 40., vWorld.y));
             col *= uDim;
             float fg = 1. - exp(-pow(uDens*vDist, 2.));
             gl_FragColor = vec4(mix(col, uFogCol, fg), 1.);

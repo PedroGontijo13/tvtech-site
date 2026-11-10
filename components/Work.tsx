@@ -2,6 +2,7 @@
 
 import type { PointerEvent, ReactNode } from "react";
 import { tintCity } from "@/lib/site";
+import { ArrowUpRight } from "@/components/ui/Icons";
 
 type Project = {
   title: string;
@@ -57,15 +58,16 @@ function Billboard({ p }: { p: Project }) {
 
   const body: ReactNode = (
     <>
-      <span className="font-label text-sm text-[var(--c)]">{p.kind}</span>
       <span
         className="block font-heading font-black uppercase leading-[0.98] tracking-[0.02em] text-[clamp(38px,8vw,96px)] text-transparent [-webkit-text-stroke:2px_var(--c)] transition-[color,text-shadow] duration-300 group-hover:text-[var(--c)] group-hover:[text-shadow:0_0_30px_var(--c)]"
       >
         {p.title}
       </span>
+      <span className="font-label text-sm text-[var(--c)]">{p.kind}</span>
       <span className="block max-w-[52ch] text-base leading-[1.7] text-foreground/85">{p.text}</span>
       <span className="font-label text-sm text-foreground/70">
-        [{p.stack}]{p.href ? "  open site ↗" : ""}
+        [{p.stack}]
+        {p.href && <span className="inline-flex items-center gap-1 ml-3 text-[var(--c)]">open site <ArrowUpRight className="w-4 h-4" /></span>}
       </span>
     </>
   );

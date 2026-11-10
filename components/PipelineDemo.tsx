@@ -121,10 +121,9 @@ export default function PipelineDemo() {
                 <span className="w-2.5 h-2.5 rounded-full bg-destructive" />
                 <span className="w-2.5 h-2.5 rounded-full bg-[#ffcc00]" />
                 <span className="w-2.5 h-2.5 rounded-full bg-accent" />
-                <span className="ml-3 flex-1 truncate font-label text-xs text-foreground/60">illustrative client website</span>
+                <span className="ml-3 flex-1 truncate font-label text-xs text-foreground/60">Brake Parts Store · illustrative client website</span>
               </div>
               <div className="flex-1 p-6 sm:p-10 flex flex-col justify-center gap-6 bg-[radial-gradient(ellipse_at_80%_0%,rgba(34,211,238,.12),transparent_60%)]">
-                <span className="font-heading font-bold text-sm tracking-widest uppercase text-accentTertiary">Brake Parts Store</span>
                 <h3 className="m-0 font-heading font-black uppercase leading-[1.05] text-[clamp(26px,4vw,46px)]">
                   Brake pads,<br />ready for pickup today
                 </h3>
@@ -157,23 +156,23 @@ export default function PipelineDemo() {
                   Replay
                 </button>
               </div>
-              <div className="flex-1 grid grid-cols-3 gap-2 sm:gap-3 p-3 sm:p-4 overflow-hidden">
+              <div className="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 p-3 sm:p-4 overflow-y-auto">
                 {COLS.map((c) => (
                   <div key={c.id} className={`flex flex-col gap-2 p-2 sm:p-3 border ${c.id === "won" && col === "won" ? "border-accent" : "border-border"} bg-background/60 transition-colors`}>
-                    <h3 className="m-0 font-label text-[11px] sm:text-xs uppercase tracking-wide text-foreground/60">{c.label}</h3>
+                    <h3 className="m-0 font-label text-xs uppercase tracking-wide text-foreground/60">{c.label}</h3>
                     {col === c.id && (
                       <div
                         key={c.id}
                         className="border border-accentSecondary bg-muted p-2 sm:p-3 flex flex-col gap-1.5 [animation:leadDrop_.7s_cubic-bezier(.16,1,.3,1)_both]"
                       >
                         <strong className="font-heading text-xs sm:text-sm">Carlos M.</strong>
-                        <span className="font-label text-[11px] sm:text-xs text-foreground/70">Brake pads · via website</span>
-                        {summary && <span className="font-label text-[11px] sm:text-xs text-accentTertiary">{summary}</span>}
+                        <span className="font-label text-xs text-foreground/70">Brake pads · via website</span>
+                        {summary && <span className="font-label text-xs text-accentTertiary">{summary}</span>}
                         {c.id === "talk" && (
                           <button
                             type="button"
                             onClick={closeDeal}
-                            className="mt-1 chamfer-sm bg-accent text-background font-heading font-bold uppercase tracking-wide text-[11px] px-2 py-2"
+                            className="mt-1 chamfer-sm bg-accent text-background font-heading font-bold uppercase tracking-wide text-xs px-2 py-2"
                           >
                             Close deal
                           </button>
@@ -189,14 +188,14 @@ export default function PipelineDemo() {
         </div>
 
         {/* ---------- the WhatsApp-style bot ---------- */}
-        <div className={`chamfer bg-card border border-border flex flex-col h-[500px] transition-opacity duration-500 ${flipped ? "opacity-100" : "opacity-45"}`}>
+        <div className={`chamfer bg-card border border-border flex flex-col h-[500px] `}>
           <div className="px-4 py-3 border-b border-border bg-background/80 flex items-center justify-between gap-3">
             <span className="font-heading font-bold text-sm tracking-wide uppercase">WhatsApp assistant</span>
             <span className="font-label text-xs text-foreground/60">illustrative</span>
           </div>
           <div ref={logRef} role="log" aria-live="polite" className="flex-1 overflow-y-auto p-4 flex flex-col gap-3">
             {msgs.length === 0 && !typing && (
-              <p className="m-auto text-center text-sm text-foreground/60 max-w-[26ch]">
+              <p className="m-auto text-center text-sm text-foreground/80 max-w-[26ch]">
                 {flipped ? "The lead just arrived. The bot is getting ready…" : "Waiting for a lead. Click “Request a quote” on the site."}
               </p>
             )}

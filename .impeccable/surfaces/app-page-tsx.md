@@ -21,6 +21,6 @@ STORY: Visitor sees a city they can fall into, understands in seconds that TVTec
 
 FIRST VIEWPORT: Sky view over the city in rain, huge headline left ("We improve how your business sells, then build the software that runs it"), one primary action "See a funnel work" that scrolls into the demo, secondary "See our work"; no stat row, no eyebrow, no card grid. The city is the full-bleed artifact.
 
-FORM: Scroll-driven first-person descent with an in-world interactive demo, a hover-tinted neon sign index for services, billboard-scale case studies and a terminal for contact; position 1 of the user-pinned direction (the owner described it); seed: seed:8b814c952633eebb (roll run for the record; the owner's own described direction took precedence over it).
+FORM: Scroll-driven first-person descent with an in-world interactive demo, a hover-tinted neon sign index for services, billboard-scale case studies and a terminal for contact; position 1 of the user-pinned direction (the owner described it); seed:8b814c952633eebb (roll run for the record; the owner's own described direction took precedence over it).
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

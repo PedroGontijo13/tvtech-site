@@ -13,7 +13,7 @@ export default function SiteHeader({ ctaLabel }: { ctaLabel: string }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 bg-background/92 border-b border-border">
+    <header className="sticky top-0 z-40 bg-background/90 border-b border-border">
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
         <a href="#top" className="flex items-center gap-2.5 text-foreground">
           <span className="chamfer-sm w-[30px] h-[30px] border-2 border-accent grid place-items-center font-heading font-black text-[13px] text-accent shadow-neon">
@@ -45,7 +45,7 @@ export default function SiteHeader({ ctaLabel }: { ctaLabel: string }) {
         </button>
       </div>
       <nav
-        className={`md:hidden overflow-hidden transition-all duration-300 ease-out border-t border-border bg-background/96 ${
+        className={`md:hidden overflow-hidden transition-all duration-300 ease-out border-t border-border bg-background/95 ${
           open ? "max-h-80" : "max-h-0 border-t-0"
         }`}
       >

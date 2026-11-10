@@ -3,9 +3,9 @@
 import { useState } from "react";
 
 const NAV_LINKS = [
-  { href: "#servicos", label: "Serviços" },
-  { href: "#processo", label: "Processo" },
-  { href: "#cases", label: "Cases" },
+  { href: "#services", label: "Services" },
+  { href: "#process", label: "Process" },
+  { href: "#cases", label: "Work" },
   { href: "#stack", label: "Stack" },
 ];
 
@@ -15,7 +15,7 @@ export default function SiteHeader({ ctaLabel }: { ctaLabel: string }) {
   return (
     <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-md border-b border-border">
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
-        <a href="#topo" className="flex items-center gap-2.5 text-foreground">
+        <a href="#top" className="flex items-center gap-2.5 text-foreground">
           <span className="chamfer-sm w-[30px] h-[30px] border-2 border-accent grid place-items-center font-heading font-black text-[13px] text-accent shadow-neon">
             TV
           </span>
@@ -29,7 +29,7 @@ export default function SiteHeader({ ctaLabel }: { ctaLabel: string }) {
           ))}
         </nav>
         <a
-          href="#contato"
+          href="#contact"
           className="hidden md:inline-block chamfer-sm text-xs uppercase tracking-widest px-5 py-2.5 border-2 border-accent text-accent transition-all duration-150 hover:bg-accent hover:text-background hover:shadow-neon-lg"
         >
           {ctaLabel}
@@ -38,7 +38,7 @@ export default function SiteHeader({ ctaLabel }: { ctaLabel: string }) {
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          aria-label={open ? "Fechar menu" : "Abrir menu"}
+          aria-label={open ? "Close menu" : "Open menu"}
           className="md:hidden chamfer-sm w-10 h-10 grid place-items-center border-2 border-accent text-accent font-heading text-lg"
         >
           {open ? "✕" : "☰"}
@@ -61,7 +61,7 @@ export default function SiteHeader({ ctaLabel }: { ctaLabel: string }) {
             </a>
           ))}
           <a
-            href="#contato"
+            href="#contact"
             onClick={() => setOpen(false)}
             className="chamfer-sm text-center text-xs uppercase tracking-widest px-5 py-3 border-2 border-accent text-accent transition-all duration-150 hover:bg-accent hover:text-background hover:shadow-neon-lg"
           >

@@ -21,16 +21,16 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "TVTech — Sistemas web e SaaS sob medida",
+  title: "TVTech — Custom web systems, CRMs and websites",
   description:
-    "Software house especializada em sistemas web sob medida e plataformas SaaS. Código próprio, arquitetura sólida e entrega contínua.",
+    "TVTech is a Brazilian software studio building custom web systems, lead-management CRMs and fast Next.js business websites.",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={`${orbitron.variable} ${shareTechMono.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${orbitron.variable} ${shareTechMono.variable} ${jetbrainsMono.variable}`}>
       <body className="scanline-overlay">{children}</body>
     </html>
   );

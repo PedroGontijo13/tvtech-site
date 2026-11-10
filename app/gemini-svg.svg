@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="100%" height="100%">
+  <defs>
+    <style>
+      
+      .logo-text {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 140px;
+        font-weight: 900;
+        letter-spacing: 2px;
+      }
+    </style>
+    
+    <!-- Definição da estrutura principal do logótipo -->
+    <g id="logo">
+      <!-- Ícone TV: Contorno Exterior -->
+      <path d="M 50 100 L 210 100 L 235 125 L 235 235 L 210 260 L 50 260 L 25 235 L 25 125 Z" stroke="currentColor" stroke-width="8" fill="none" stroke-linejoin="round" />
+            
+      <!-- Ícone TV: Contorno Interior -->
+      <path d="M 60 115 L 200 115 L 218 133 L 218 227 L 200 245 L 60 245 L 42 227 L 42 133 Z" stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round" />
+
+      <!-- Antenas -->
+      <line x1="110" y1="100" x2="65" y2="40" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+      <line x1="150" y1="100" x2="195" y2="40" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+      <circle cx="60" cy="35" r="7" fill="currentColor" />
+      <circle cx="200" cy="35" r="7" fill="currentColor" />
+      
+      <!-- Detalhe 'T' central da antena -->
+      <path d="M 100 45 L 160 45 M 130 45 L 130 90" stroke="currentColor" stroke-width="8" fill="none" stroke-linecap="square" />
+
+      <!-- Ecrã: Triângulo superior esquerdo -->
+      <path d="M 55 125 L 105 125 L 55 175 Z" fill="currentColor" />
+      
+      <!-- Ecrã: Píxeis (bloco direito) -->
+      <rect x="150" y="145" width="12" height="12" fill="currentColor" />
+      <rect x="165" y="155" width="12" height="12" fill="currentColor" />
+      <rect x="180" y="165" width="12" height="12" fill="currentColor" />
+      <rect x="150" y="170" width="22" height="22" fill="currentColor" />
+      
+      <!-- Ecrã: Píxeis (bloco esquerdo) -->
+      <rect x="105" y="190" width="8" height="8" fill="currentColor" />
+      <rect x="95" y="202" width="15" height="15" fill="currentColor" />
+      <rect x="115" y="215" width="7" height="7" fill="currentColor" />
+
+      <!-- Texto -->
+      <text x="265" y="245" class="logo-text" fill="currentColor">tvtech</text>
+    </g>
+  </defs>
+
+  <!-- Camadas com efeito visual (Glitch / Chromatic Aberration) -->
+  <!-- Camada Ciano (Sombra Esquerda) -->
+  <use href="#logo" color="#00FFFF" transform="translate(-4, -1)" />
+  
+  <!-- Camada Magenta (Sombra Direita) -->
+  <use href="#logo" color="#FF00FF" transform="translate(4, 2)" />
+  
+  <!-- Camada Verde Néon (Principal / Topo) -->
+  <use href="#logo" color="#00FF66" />
+</svg>

@@ -1,0 +1,51 @@
+<!-- @dsCard group="Foundations" -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Spacing &amp; Corners</title>
+<style>
+  :root{--background:#0a0a0f; --foreground:#e0e0e0; --card:#12121a; --accent:#00ff88; --border:#2a2a3a; --muted-foreground:#6b7280;}
+  body{margin:0; padding:40px; background:var(--background); color:var(--foreground); font-family:"JetBrains Mono",monospace}
+  h1{font-family:"Orbitron",monospace; text-transform:uppercase; letter-spacing:.15em; font-size:22px; color:var(--accent); margin:0 0 24px}
+  .row{display:flex; align-items:flex-end; gap:16px; margin-bottom:40px; flex-wrap:wrap}
+  .box{background:var(--accent); opacity:.8}
+  .tag{font-size:10px; color:var(--muted-foreground); text-align:center; margin-top:6px; text-transform:uppercase; letter-spacing:.1em}
+  .col{text-align:center}
+  .label{font-size:11px; text-transform:uppercase; letter-spacing:.2em; color:var(--muted-foreground); margin-bottom:12px; border-bottom:1px solid var(--border); padding-bottom:4px}
+
+  .chamfer-demo{
+    width:140px; height:100px; background:var(--card); border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; font-size:11px; color:var(--accent);
+  }
+  .c-none{}
+  .c-sm{border-radius:2px}
+  .c-base{border-radius:4px}
+  .c-chamfer{
+    clip-path:polygon(0 10px,10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px));
+  }
+</style>
+</head>
+<body>
+  <h1>// Spacing &amp; Corner Tokens</h1>
+
+  <div class="label">Spacing scale (8px base grid)</div>
+  <div class="row">
+    <div class="col"><div class="box" style="width:8px;height:8px"></div><div class="tag">8</div></div>
+    <div class="col"><div class="box" style="width:16px;height:16px"></div><div class="tag">16</div></div>
+    <div class="col"><div class="box" style="width:24px;height:24px"></div><div class="tag">24</div></div>
+    <div class="col"><div class="box" style="width:32px;height:32px"></div><div class="tag">32</div></div>
+    <div class="col"><div class="box" style="width:48px;height:48px"></div><div class="tag">48</div></div>
+    <div class="col"><div class="box" style="width:64px;height:64px"></div><div class="tag">64</div></div>
+    <div class="col"><div class="box" style="width:96px;height:96px"></div><div class="tag">96 (py-24 section)</div></div>
+  </div>
+
+  <div class="label">Corner treatment — chamfer replaces rounded corners</div>
+  <div class="row">
+    <div class="col"><div class="chamfer-demo c-none">radius.none</div><div class="tag">0px — default</div></div>
+    <div class="col"><div class="chamfer-demo c-sm">radius.sm</div><div class="tag">2px</div></div>
+    <div class="col"><div class="chamfer-demo c-base">radius.base</div><div class="tag">4px — inputs only</div></div>
+    <div class="col"><div class="chamfer-demo c-chamfer">chamfer</div><div class="tag">clip-path cut — cards/buttons</div></div>
+  </div>
+</body>
+</html>

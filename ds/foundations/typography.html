@@ -1,0 +1,45 @@
+<!-- @dsCard group="Foundations" -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Typography</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+  :root{
+    --background:#0a0a0f; --foreground:#e0e0e0; --muted-foreground:#6b7280; --accent:#00ff88;
+    --accent-secondary:#ff00ff; --accent-tertiary:#00d4ff; --border:#2a2a3a;
+  }
+  body{margin:0; padding:40px; background:var(--background); color:var(--foreground)}
+  .label{
+    font-family:"Share Tech Mono",monospace; font-size:11px; text-transform:uppercase;
+    letter-spacing:.2em; color:var(--accent-tertiary); margin:28px 0 8px; border-bottom:1px solid var(--border); padding-bottom:4px;
+  }
+  h1{font-family:"Orbitron",monospace; font-weight:900; text-transform:uppercase; letter-spacing:.1em;
+     font-size:64px; margin:0; color:var(--foreground); text-shadow:-2px 0 #ff00ff, 2px 0 #00d4ff, 0 0 20px rgba(0,255,136,.3);}
+  h2{font-family:"Orbitron",monospace; font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-size:36px; margin:0; color:var(--accent)}
+  h3{font-family:"Orbitron",monospace; font-weight:600; text-transform:uppercase; font-size:22px; margin:0; color:var(--foreground)}
+  p.body{font-family:"JetBrains Mono",monospace; font-size:16px; letter-spacing:.02em; line-height:1.7; max-width:60ch; margin:0; color:var(--foreground)}
+  .code{font-family:"JetBrains Mono",monospace; font-size:13px; text-transform:uppercase; letter-spacing:.2em; color:var(--accent); margin:0}
+  .muted{color:var(--muted-foreground); font-size:12px; font-family:"JetBrains Mono",monospace; margin-top:4px}
+</style>
+</head>
+<body>
+  <div class="label">H1 — Orbitron / Black / Uppercase / Glitch shadow</div>
+  <h1>SPRAWL_</h1>
+  <div class="muted">text-6xl→8xl, font-black, tracking-widest, chromatic aberration shadow</div>
+
+  <div class="label">H2 — Orbitron / Bold</div>
+  <h2>Neon District</h2>
+  <div class="muted">text-4xl→5xl, font-bold, tracking-wide</div>
+
+  <div class="label">H3 — Orbitron / Semibold</div>
+  <h3>Terminal Access</h3>
+
+  <div class="label">Body — JetBrains Mono</div>
+  <p class="body">Every pixel rendered on a malfunctioning CRT monitor in a rain-soaked alley. The interface breathes static, glows against the void, and never lets you forget the hardware underneath.</p>
+
+  <div class="label">Code / Label — Share Tech Mono</div>
+  <p class="code">&gt; system.status = "online"</p>
+</body>
+</html>

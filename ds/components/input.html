@@ -1,0 +1,31 @@
+<!-- @dsCard group="Components" -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Input</title>
+<style>
+  :root{--background:#0a0a0f; --foreground:#e0e0e0; --input:#12121a; --accent:#00ff88; --border:#2a2a3a; --muted-foreground:#6b7280;}
+  body{margin:0; padding:40px; background:var(--background); color:var(--foreground); font-family:"JetBrains Mono",monospace}
+  h1{font-family:"Orbitron",monospace; text-transform:uppercase; letter-spacing:.15em; font-size:22px; color:var(--accent); margin:0 0 24px}
+  .label{font-size:11px; text-transform:uppercase; letter-spacing:.2em; color:var(--muted-foreground); margin-bottom:10px}
+  .wrap{position:relative; width:280px; margin-bottom:24px}
+  .prefix{position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--accent); font-size:14px; pointer-events:none}
+  input{
+    width:100%; box-sizing:border-box; padding:10px 12px 10px 28px; background:var(--input);
+    border:1px solid var(--border); color:var(--accent); font-family:"JetBrains Mono",monospace; font-size:13px;
+    clip-path:polygon(0 6px,6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px));
+    transition:all .2s; outline:none;
+  }
+  input::placeholder{color:var(--muted-foreground)}
+  input:focus{border-color:var(--accent); box-shadow:0 0 5px #00ff88,0 0 10px #00ff8840}
+</style>
+</head>
+<body>
+  <h1>// Input</h1>
+  <div class="label">Default</div>
+  <div class="wrap"><span class="prefix">&gt;</span><input placeholder="enter_command"></div>
+  <div class="label">Focused (static preview)</div>
+  <div class="wrap"><span class="prefix">&gt;</span><input placeholder="enter_command" style="border-color:#00ff88; box-shadow:0 0 5px #00ff88,0 0 10px #00ff8840" value="access_granted_"></div>
+</body>
+</html>

@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-mono antialiased;
+  }
+  a {
+    @apply text-accent;
+  }
+}
+
+@layer utilities {
+  .chamfer {
+    clip-path: polygon(
+      0 10px,
+      10px 0,
+      calc(100% - 10px) 0,
+      100% 10px,
+      100% calc(100% - 10px),
+      calc(100% - 10px) 100%,
+      10px 100%,
+      0 calc(100% - 10px)
+    );
+  }
+  .chamfer-sm {
+    clip-path: polygon(
+      0 6px,
+      6px 0,
+      calc(100% - 6px) 0,
+      100% 6px,
+      100% calc(100% - 6px),
+      calc(100% - 6px) 100%,
+      6px 100%,
+      0 calc(100% - 6px)
+    );
+  }
+  .scanline-overlay::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.22) 2px,
+      rgba(0, 0, 0, 0.22) 4px
+    );
+  }
+  .corner-tl {
+    @apply absolute -top-px -left-px w-2.5 h-2.5 border-accent;
+    border-style: solid;
+    border-width: 2px 0 0 2px;
+  }
+  .corner-tr {
+    @apply absolute -top-px -right-px w-2.5 h-2.5 border-accent;
+    border-style: solid;
+    border-width: 2px 2px 0 0;
+  }
+  .corner-bl {
+    @apply absolute -bottom-px -left-px w-2.5 h-2.5 border-accent;
+    border-style: solid;
+    border-width: 0 0 2px 2px;
+  }
+  .corner-br {
+    @apply absolute -bottom-px -right-px w-2.5 h-2.5 border-accent;
+    border-style: solid;
+    border-width: 0 2px 2px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-glitch,
+  .animate-blink,
+  .animate-floatY,
+  .animate-fadeUp {
+    animation: none !important;
+  }
+}

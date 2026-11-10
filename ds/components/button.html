@@ -1,0 +1,56 @@
+<!-- @dsCard group="Components" -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Button</title>
+<style>
+  :root{--background:#0a0a0f; --foreground:#e0e0e0; --accent:#00ff88; --accent-secondary:#ff00ff; --border:#2a2a3a;}
+  body{margin:0; padding:40px; background:var(--background); color:var(--foreground); font-family:"JetBrains Mono",monospace}
+  h1{font-family:"Orbitron",monospace; text-transform:uppercase; letter-spacing:.15em; font-size:22px; color:var(--accent); margin:0 0 24px}
+  .row{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:28px; align-items:center}
+  .label{font-size:11px; text-transform:uppercase; letter-spacing:.2em; color:#6b7280; margin-bottom:10px}
+
+  button{
+    font-family:"JetBrains Mono",monospace; font-size:13px; text-transform:uppercase; letter-spacing:.15em;
+    padding:12px 24px; background:transparent; cursor:pointer; transition:all .15s cubic-bezier(.4,0,.2,1);
+    clip-path:polygon(0 6px,6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px));
+  }
+  .btn-default{border:2px solid var(--accent); color:var(--accent)}
+  .btn-default:hover{background:var(--accent); color:var(--background); box-shadow:0 0 10px #00ff88,0 0 20px #00ff8860,0 0 40px #00ff8830}
+
+  .btn-secondary{border:2px solid var(--accent-secondary); color:var(--accent-secondary)}
+  .btn-secondary:hover{background:var(--accent-secondary); color:var(--background); box-shadow:0 0 5px #ff00ff,0 0 20px #ff00ff60}
+
+  .btn-outline{border:1px solid var(--border); color:var(--foreground)}
+  .btn-outline:hover{border-color:var(--accent); color:var(--accent); box-shadow:0 0 5px #00ff88,0 0 10px #00ff8840}
+
+  .btn-ghost{border:none; color:var(--foreground)}
+  .btn-ghost:hover{background:rgba(0,255,136,.1); color:var(--accent)}
+
+  .btn-glitch{border:none; background:var(--accent); color:var(--background); font-weight:700}
+  .btn-glitch:hover{filter:brightness(1.1)}
+
+  button:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+</style>
+</head>
+<body>
+  <h1>// Button</h1>
+
+  <div class="label">Variants</div>
+  <div class="row">
+    <button class="btn-default">Default</button>
+    <button class="btn-secondary">Secondary</button>
+    <button class="btn-outline">Outline</button>
+    <button class="btn-ghost">Ghost</button>
+    <button class="btn-glitch">Glitch (CTA)</button>
+  </div>
+
+  <div class="label">Sizes (default variant)</div>
+  <div class="row">
+    <button class="btn-default" style="padding:6px 14px; font-size:11px">Small</button>
+    <button class="btn-default">Medium</button>
+    <button class="btn-default" style="padding:16px 32px; font-size:15px">Large</button>
+  </div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!-- @dsCard group="Effects" -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Glitch &amp; Terminal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=JetBrains+Mono&display=swap">
+<style>
+  :root{--background:#0a0a0f; --foreground:#e0e0e0; --accent:#00ff88; --border:#2a2a3a; --muted-foreground:#6b7280;}
+  body{margin:0; padding:40px; background:var(--background); color:var(--foreground); font-family:"JetBrains Mono",monospace; position:relative; overflow:hidden}
+  h1{font-family:"Orbitron",monospace; text-transform:uppercase; letter-spacing:.15em; font-size:22px; color:var(--accent); margin:0 0 24px}
+  .label{font-size:11px; text-transform:uppercase; letter-spacing:.2em; color:var(--muted-foreground); margin:32px 0 12px}
+
+  body::after{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:50;
+    background:repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.3) 2px, rgba(0,0,0,.3) 4px);
+  }
+
+  .glitch{
+    font-family:"Orbitron",monospace; font-weight:900; text-transform:uppercase; letter-spacing:.08em;
+    font-size:48px; position:relative; color:var(--foreground); display:inline-block;
+  }
+  .glitch::before, .glitch::after{
+    content:attr(data-text); position:absolute; left:0; top:0; width:100%; overflow:hidden; background:var(--background);
+  }
+  .glitch::before{left:2px; text-shadow:-1px 0 #ff00ff; animation:glitchTop 3s infinite linear alternate-reverse}
+  .glitch::after{left:-2px; text-shadow:-1px 0 #00d4ff; animation:glitchBottom 2.5s infinite linear alternate-reverse}
+  @keyframes glitchTop{0%{clip-path:inset(0 0 80% 0)}20%{clip-path:inset(10% 0 60% 0)}40%{clip-path:inset(40% 0 30% 0)}60%{clip-path:inset(0 0 90% 0)}80%{clip-path:inset(60% 0 10% 0)}100%{clip-path:inset(20% 0 50% 0)}}
+  @keyframes glitchBottom{0%{clip-path:inset(70% 0 5% 0)}20%{clip-path:inset(30% 0 50% 0)}40%{clip-path:inset(60% 0 20% 0)}60%{clip-path:inset(10% 0 70% 0)}80%{clip-path:inset(45% 0 30% 0)}100%{clip-path:inset(80% 0 5% 0)}}
+
+  .term{
+    background:#0e0e16; border:1px solid var(--border); padding:20px; width:420px; font-size:13px;
+    clip-path:polygon(0 8px,8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px));
+  }
+  .term .line{color:var(--accent); margin:0 0 6px}
+  .cursor{display:inline-block; width:8px; height:14px; background:var(--accent); animation:blink 1s step-end infinite; vertical-align:middle}
+  @keyframes blink{50%{opacity:0}}
+
+  @media (prefers-reduced-motion: reduce){
+    .glitch::before, .glitch::after{animation:none}
+    .cursor{animation:none}
+  }
+</style>
+</head>
+<body>
+  <h1>// Glitch &amp; Terminal Effects</h1>
+
+  <div class="label">Chromatic aberration / glitch headline (hover-safe, runs on load)</div>
+  <div class="glitch" data-text="SYSTEM_BREACH">SYSTEM_BREACH</div>
+
+  <div class="label">Terminal block — monospace, prompt prefixes, blinking cursor</div>
+  <div class="term">
+    <p class="line">&gt; connecting to sprawl.net...</p>
+    <p class="line">&gt; access_granted</p>
+    <p class="line">&gt; whoami: ghost_runner<span class="cursor"></span></p>
+  </div>
+</body>
+</html>

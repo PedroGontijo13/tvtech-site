@@ -39,8 +39,12 @@ function run(raw: string): Line[] {
 }
 
 export default function Contact() {
-  const [lines, setLines] = useState<Line[]>([
-    { kind: "out", text: "tvtech terminal. type `help`, or tap a command below." },
+  const [lines, setLines] = useState<Line[]>(() => [
+    { kind: "out", text: "tvtech terminal v2070. type `help`, or tap a command below." },
+    { kind: "in", text: "whoami" },
+    ...run("whoami"),
+    { kind: "in", text: "services" },
+    ...run("services"),
   ]);
   const [value, setValue] = useState("");
   const [history, setHistory] = useState<string[]>([]);

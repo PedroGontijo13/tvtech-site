@@ -134,7 +134,7 @@ export default function PipelineDemo() {
                   <button
                     type="button"
                     onClick={sendLead}
-                    className="chamfer-sm bg-accent text-background font-heading font-bold uppercase tracking-widest text-sm px-8 py-4 transition-transform hover:-translate-y-0.5 [animation:hintPulse_2.2s_ease-out_infinite]"
+                    className="chamfer-sm bg-accent text-background font-heading font-bold uppercase tracking-widest text-sm px-8 py-4 transition-transform hover:-translate-y-0.5"
                   >
                     Request a quote
                   </button>
@@ -252,7 +252,7 @@ export default function PipelineDemo() {
           </div>
         </div>
       </div>
-      <p className="mt-6 text-xs text-foreground/60">Illustrative demo with synthetic data. Every real funnel starts from the client's own numbers and process.</p>
+      <p className="mt-6 w-fit bg-background/90 px-4 py-3 text-xs text-foreground">Illustrative demo with synthetic data. Every real funnel starts from the client's own numbers and process.</p>
     </section>
   );
 }

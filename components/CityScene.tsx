@@ -12,6 +12,7 @@ export default function CityScene() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const altRef = useRef<HTMLSpanElement>(null);
   const distRef = useRef<HTMLSpanElement>(null);
+  const hudRef = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -302,6 +303,7 @@ export default function CityScene() {
         carG.attributes.position.needsUpdate = true;
       }
 
+      if (hudRef.current) hudRef.current.style.opacity = document.documentElement.scrollHeight - scrollY - innerHeight < 700 ? "0" : "1";
       if (altRef.current) altRef.current.textContent = "ALT " + String(Math.round(camera.position.y * 2.5)).padStart(3, "0") + "m";
       if (distRef.current) distRef.current.textContent = "DIST " + String(Math.max(0, Math.round(85 - camera.position.z))).padStart(3, "0") + "m";
       renderer.render(scene, camera);
@@ -350,8 +352,9 @@ export default function CityScene() {
         />
       )}
       <div
+        ref={hudRef}
         aria-hidden="true"
-        className={`fixed right-4 bottom-4 z-30 hidden sm:flex gap-6 font-label text-xs tracking-wide text-accent pointer-events-none ${failed ? "sm:hidden" : ""}`}
+        className={`fixed right-4 bottom-4 z-30 transition-opacity duration-300 bg-background/70 px-2 py-1 hidden sm:flex gap-6 font-label text-xs tracking-wide text-accent pointer-events-none ${failed ? "sm:hidden" : ""}`}
       >
         <span ref={altRef}>ALT 000m</span>
         <span>RAIN 100%</span>

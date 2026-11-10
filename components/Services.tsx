@@ -25,7 +25,7 @@ export default function Services() {
         What we build
       </h2>
       <ul
-        className="m-0 p-6 -mx-6 list-none flex flex-col bg-[linear-gradient(90deg,rgba(10,10,15,.74),rgba(10,10,15,.38)_70%,transparent)]"
+        className="m-0 p-6 -mx-6 list-none flex flex-col bg-[linear-gradient(90deg,rgba(10,10,15,.84),rgba(10,10,15,.6)_72%,rgba(10,10,15,.2))]"
         onPointerLeave={() => tintCity(null)}
         onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) tintCity(null); }}
       >
@@ -45,7 +45,7 @@ export default function Services() {
                   className={`font-heading font-black uppercase leading-[1.05] tracking-[0.03em] text-[clamp(26px,5.4vw,68px)] transition-[color,text-shadow,opacity] duration-300 ${
                     active
                       ? "text-[var(--c)] [text-shadow:0_0_24px_var(--c)] [animation:neonFlicker_3.2s_linear_1]"
-                      : "text-[color-mix(in_srgb,var(--c)_52%,#0a0a0f)] [text-shadow:0_2px_14px_#000] group-hover:text-[color-mix(in_srgb,var(--c)_85%,#0a0a0f)]"
+                      : "text-[color-mix(in_srgb,var(--c)_74%,#0a0a0f)] [text-shadow:0_2px_14px_#000] group-hover:text-[color-mix(in_srgb,var(--c)_92%,#0a0a0f)]"
                   }`}
                 >
                   {s.name}
